@@ -1,0 +1,54 @@
+# Sprite Projector - Unified Requirements (Pi 3 / Raspbian Bookworm / Bullseye)
+# Tested on Pi 3 B+ 1GB. All versions pinned to Pi 3 friendly builds.
+# Install: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+# Offline after initial pip: pip download -r requirements.txt -d pip_cache ; pip install --no-index --find-links=pip_cache -r requirements.txt
+
+# ---- CORE: always required (lightweight, <50MB) ----
+numpy==1.24.3
+opencv-python-headless==4.8.1.78
+Pillow==10.4.0
+Flask==2.3.3
+Flask-Cors==4.0.0
+PyYAML==6.0.1
+pydantic==2.5.3
+requests==2.31.0
+websockets==11.0.3
+websocket-client==1.6.4
+fastapi==0.110.0
+uvicorn==0.23.2
+
+# ---- OPTIONAL: smart plug drivers (install at least one, mock works without hardware) ----
+# TP-Link Kasa / new Tapo unified API (recommended for 2024+ plugs)
+python-kasa==0.6.2.1
+# Tapo legacy (older firmware)
+PyP100==0.3.5.1
+# Tuya generic (if you have Tuya-based Amazon cheap plugs)
+tinytuya==1.13.1
+
+# ---- OPTIONAL: voice (offline Pi 3, keep tiny.en only) ----
+# Wake word - ~10% CPU on Pi 3, 3MB model
+openwakeword==0.5.1
+# STT - faster-whisper uses CTranslate2, Pi 3 armv7l wheel exists
+faster-whisper==0.9.0
+# Fallback mic abstraction
+SpeechRecognition==3.10.0
+sounddevice==0.4.6
+scipy==1.11.4
+
+# ---- OPTIONAL: room detection (adds ~15MB, Pi-friendly) ----
+# Recommended: tflite-runtime for MobileNet SSD v2 quantized (4MB model)
+# On Pi: pip install tflite-runtime==2.13.0 --extra-index-url https://google-coral.github.io/py-repo/
+# On dev laptop: tensorflow includes tflite
+# tflite-runtime==2.13.0 ; platform_machine == "aarch64" or platform_machine == "armv7l"
+
+# pygame only needed if you use pygame projector path instead of Flask/Chromium kiosk
+# pygame==2.5.2
+
+# ---- Pi Camera v2 ----
+# On Raspbian Bookworm/Bullseye, picamera2 is installed via apt:
+#   sudo apt install -y python3-picamera2
+# Do NOT pip install picamera2 on Pi - use apt. This requirements.txt intentionally does NOT include it.
+# Legacy picamera (pre-Bullseye) is pip only: picamera==1.13
+
+# For development without Pi:
+# pytest==8.0.2

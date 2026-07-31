@@ -1,0 +1,1 @@
+{"lamp_candidate_mock":{"camera":[320,220],"projector":[960,300]},"objects":[{"bbox":[0,192,213,288],"label":"bed","region":"left"},{"bbox":[426,240,213,240],"label":"couch","region":"right"},{"bbox":[288,288,96,96],"label":"bedstand","region":"center"}],"resolution":[640,480],"walkable":[[0,336,640,144]]}

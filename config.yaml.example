@@ -1,0 +1,49 @@
+# Root config for Sprite Projector - copy of pi_system/config.yaml.example with 11x11 defaults
+# This file is copied to config.yaml by install.sh on first run
+system:
+  room_size_ft: [11, 11]
+  projector_resolution: [1920, 1080]
+  camera_resolution: [1640, 1232]
+  fps: 15
+
+paths:
+  calibration_file: "data/calibration/homography.npz"
+  room_scene_file: "data/room/room_model.json"
+  logs: "data/logs"
+
+camera:
+  module: "picamera2"
+  rotation: 0
+  auto_exposure: true
+
+projector:
+  display: ":0"
+  fullscreen: true
+  keystone_correction: true
+  brightness: 100
+
+smart_plug:
+  driver: "mock"
+  lamp_name: "bedstand"
+  host: ""
+  username: ""
+  password: ""
+  timeout_s: 5
+
+voice:
+  mode: "meta_bridge"
+  wake_word: "hey sprite"
+  wake_threshold: 0.5
+  stt_engine: "faster_whisper"
+  whisper_model: "tiny.en"
+  command_phrases: ["turn my light on", "turn my light off", "hey sprite"]
+
+web_ui:
+  enabled: true
+  port: 8080
+  bind: "0.0.0.0"
+
+lamp_detection:
+  method: "auto_blink"
+  blink_cycles: 3
+  diff_threshold: 25

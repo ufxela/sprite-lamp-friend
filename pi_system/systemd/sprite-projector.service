@@ -1,0 +1,17 @@
+[Unit]
+Description=Sprite Projector - Playful Lamp Friend
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/sprite-projector
+Environment=DISPLAY=:0
+ExecStart=/home/pi/sprite-projector/.venv/bin/python src/main.py --config config.yaml
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical.target

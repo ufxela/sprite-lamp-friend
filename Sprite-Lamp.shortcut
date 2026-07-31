@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>WFWorkflowClientVersion</key>
+  <integer>1460</integer>
+  <key>WFWorkflowClientRelease</key>
+  <string>2.0</string>
+  <key>WFWorkflowName</key>
+  <string>Sprite Lamp - Hey Sprite</string>
+  <key>WFWorkflowIcon</key>
+  <dict>
+    <key>WFWorkflowIconStartColor</key>
+    <integer>463140863</integer>
+    <key>WFWorkflowIconGlyphNumber</key>
+    <integer>59418</integer>
+  </dict>
+  <key>WFWorkflowImportQuestions</key>
+  <array>
+    <dict>
+      <key>ActionIndex</key>
+      <integer>1</integer>
+      <key>Category</key>
+      <string>Parameter</string>
+      <key>ParameterKey</key>
+      <string>WFURLActionURL</string>
+      <key>Text</key>
+      <string>Pi URL (e.g. http://sprite-pi.local:8080/api/voice)</string>
+      <key>DefaultValue</key>
+      <string>http://sprite-pi.local:8080/api/voice</string>
+    </dict>
+  </array>
+  <key>WFWorkflowTypes</key>
+  <array>
+    <string>NCWidget</string>
+    <string>WatchKit</string>
+  </array>
+  <key>WFWorkflowInputContentItemClasses</key>
+  <array>
+    <string>WFStringContentItem</string>
+  </array>
+  <key>WFWorkflowActions</key>
+  <array>
+    <!-- 0: Dictate your command -->
+    <dict>
+      <key>WFWorkflowActionIdentifier</key>
+      <string>is.workflow.actions.dictatetext</string>
+      <key>WFWorkflowActionParameters</key>
+      <dict>
+        <key>WFDictateTextLanguage</key>
+        <string>en-US</string>
+        <key>WFLanguageDetectionEnabled</key>
+        <false/>
+      </dict>
+    </dict>
+    <!-- 1: Build JSON body -->
+    <dict>
+      <key>WFWorkflowActionIdentifier</key>
+      <string>is.workflow.actions.settext</string>
+      <key>WFWorkflowActionParameters</key>
+      <dict>
+        <key>WFTextActionText</key>
+        <string>{"text":"This is a placeholder - will be replaced by Dictated Text magic variable"}</string>
+      </dict>
+    </dict>
+    <!-- 2: POST to Pi -->
+    <dict>
+      <key>WFWorkflowActionIdentifier</key>
+      <string>is.workflow.actions.downloadurl</string>
+      <key>WFWorkflowActionParameters</key>
+      <dict>
+        <key>WFURLActionURL</key>
+        <string>http://sprite-pi.local:8080/api/voice</string>
+        <key>WFURLActionHTTPMethod</key>
+        <string>POST</string>
+        <key>WFURLActionHeaders</key>
+        <dict>
+          <key>Content-Type</key>
+          <string>application/json</string>
+        </dict>
+        <key>WFURLActionRequestBodyType</key>
+        <string>JSON</string>
+        <key>WFURLActionRequestJSON</key>
+        <dict>
+          <key>WFJSONValues</key>
+          <array>
+            <dict>
+              <key>WFItemType</key>
+              <integer>0</integer>
+              <key>WFJSONKey</key>
+              <string>text</string>
+              <key>WFJSONValue</key>
+              <dict>
+                <key>Value</key>
+                <dict>
+                  <key>attachmentsByRange</key>
+                  <dict/>
+                  <key>string</key>
+                  <string>Dictated Text</string>
+                </dict>
+                <key>WFSerializationType</key>
+                <string>WFTextTokenString</string>
+              </dict>
+            </dict>
+          </array>
+          <key>WFJSONRoot</key>
+          <string>Dictionary</string>
+        </dict>
+      </dict>
+    </dict>
+    <!-- 3: Show result -->
+    <dict>
+      <key>WFWorkflowActionIdentifier</key>
+      <string>is.workflow.actions.alert</string>
+      <key>WFWorkflowActionParameters</key>
+      <dict>
+        <key>WFAlertActionTitle</key>
+        <string>Sent to Sprite</string>
+        <key>WFAlertActionMessage</key>
+        <string>Done</string>
+        <key>WFAlertActionCancelButtonShown</key>
+        <false/>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

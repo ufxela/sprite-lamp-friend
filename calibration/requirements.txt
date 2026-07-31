@@ -1,0 +1,11 @@
+opencv-python-headless==4.8.1.78
+numpy==1.24.3
+pygame==2.5.2
+# Pi-specific - install on Pi via apt/pip, not needed on laptop:
+# picamera2 via apt: python3-picamera2
+# picamera legacy: pip install picamera
+
+# For Pi 3 Raspbian Bookworm:
+# sudo apt update
+# sudo apt install -y python3-picamera2 python3-opencv python3-pygame
+# pip install -r requirements.txt --no-deps  # if apt already provides cv2

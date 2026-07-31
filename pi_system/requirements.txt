@@ -1,0 +1,41 @@
+# Core - Pi 3 friendly, no heavy torch by default
+# Camera
+picamera2>=0.3.0; platform_machine == "aarch64" or platform_machine == "armv7l"
+# libcamera fallback is system-level; picamera2 wraps it
+
+# Light vision (all cpu-friendly)
+opencv-python-headless>=4.8.0
+numpy>=1.24
+Pillow>=10.0
+
+# Web UI / projection server (lightweight)
+flask>=2.3
+flask-cors>=4.0
+uvicorn>=0.23
+fastapi>=0.110
+
+# Cloud pipe outbound - keeps no ports open
+websockets>=11.0
+websocket-client>=1.6  # fallback sync thread
+requests>=2.31
+
+# Smart plug - abstracted, install drivers as needed
+python-kasa>=0.6.2  # optional, for TP-Link Kasa/Tapo new API
+PyP100>=0.3.4  # optional, Tapo legacy
+# tinytuya for generic Tuya fallback (optional)
+tinytuya>=1.13
+
+# Voice - wake word + STT (all offline-capable on Pi 3)
+openwakeword>=0.5.1  # optional, small, ~5-10% CPU on Pi3, comment out if RAM tight
+# whisper alternative: faster-whisper is lighter than openai-whisper
+faster-whisper>=0.9.0  # optional, tiny.en int8 150MB RAM, comment out to send audio to cloud
+SpeechRecognition>=3.10  # fallback for mic input abstraction
+sounddevice>=0.4.6  # for mic capture, needs portaudio (apt install portaudio19-dev)
+scipy>=1.11  # for wav write
+
+# Utils
+pyyaml>=6.0
+pydantic>=2.5
+
+# Dev only
+pytest>=8.0

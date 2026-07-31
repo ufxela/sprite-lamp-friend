@@ -1,0 +1,1 @@
+{"homography":null,"note":"identity until calibration module writes real homography; replace via POST /api/warp"}

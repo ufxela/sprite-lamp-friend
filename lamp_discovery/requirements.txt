@@ -1,0 +1,7 @@
+opencv-python>=4.5
+numpy>=1.21
+# Optional — faster / better detection if present:
+# ultralytics  # for YOLOv8n
+# tflite-runtime  # for Pi-optimized SSD
+# python-kasa  # for TP-Link Kasa plugs
+# tinytuya  # for Tuya plugs

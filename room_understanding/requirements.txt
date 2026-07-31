@@ -1,0 +1,17 @@
+opencv-python==4.8.1.78
+numpy==1.24.3
+# Pi 3 optional - if present, uses quantized ML, otherwise falls back to OpenCV-only
+# tflite-runtime==2.13.0  # uncomment on Pi: pip install tflite-runtime
+# For dev: tensorflow==2.13.0 includes tflite
+
+# Smart plug control - choose one based on what you have
+# python-kasa==0.5.4  # TP-Link Kasa
+# PyP100==0.3.9  # Tapo
+# yeelight==0.7.12  # for lamp simulation
+
+# Pi Camera v2
+# picamera2==0.3.12  # on Raspbian Bullseye+
+# Or legacy: picamera
+
+# For projector calibration display
+# pygame==2.5.2  # fullscreen on Pi

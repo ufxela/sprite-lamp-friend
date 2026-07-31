@@ -1,0 +1,27 @@
+[Unit]
+Description=Sprite Projector - Playful Lamp Friend
+After=network.target graphical.target
+Wants=graphical.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/sprite-projector
+# Allow overriding via install.sh - it patches User/WorkingDirectory to actual user/path
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi/.Xauthority
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/sprite-projector/.venv/bin/python pi_system/src/main.py --config config.yaml
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sprite-projector
+
+# Pi 3 resource limits
+MemoryMax=700M
+CPUQuota=180%
+
+[Install]
+WantedBy=graphical.target
